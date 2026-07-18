@@ -7,8 +7,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/cabbagekobe/tunetag/id3v1"
-	"github.com/cabbagekobe/tunetag/id3v2"
+	"github.com/alexballas/tunetag/id3v1"
+	"github.com/alexballas/tunetag/id3v2"
 )
 
 func writeTemp(t *testing.T, body []byte) string {

@@ -1,7 +1,7 @@
 # tunetag
 
-[![test](https://github.com/cabbagekobe/tunetag/actions/workflows/test.yml/badge.svg)](https://github.com/cabbagekobe/tunetag/actions/workflows/test.yml)
-[![Go Reference](https://pkg.go.dev/badge/github.com/cabbagekobe/tunetag.svg)](https://pkg.go.dev/github.com/cabbagekobe/tunetag)
+[![test](https://github.com/alexballas/tunetag/actions/workflows/test.yml/badge.svg)](https://github.com/alexballas/tunetag/actions/workflows/test.yml)
+[![Go Reference](https://pkg.go.dev/badge/github.com/alexballas/tunetag.svg)](https://pkg.go.dev/github.com/alexballas/tunetag)
 
 Pure Go audio metadata library. Reads and writes tags for **MP3**,
 **FLAC**, **MP4 / M4A**, **WAV**, **AIFF / AIFC**, **Ogg Vorbis /
@@ -62,7 +62,7 @@ solid for every supported container:
 ## Install
 
 ```
-go get github.com/cabbagekobe/tunetag
+go get github.com/alexballas/tunetag
 ```
 
 Requires Go 1.23 or later.
@@ -306,7 +306,7 @@ frame / ilst item / FLAC block including unknown or non-standard ones
 (useful for inspecting iTunes private data, Traktor PRIV payloads,
 etc.).
 
-Build with `go install github.com/cabbagekobe/tunetag/cmd/tunetag@latest`.
+Build with `go install github.com/alexballas/tunetag/cmd/tunetag@latest`.
 
 ## Practical patterns
 

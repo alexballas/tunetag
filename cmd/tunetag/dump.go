@@ -4,17 +4,17 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/cabbagekobe/tunetag"
-	"github.com/cabbagekobe/tunetag/aac"
-	"github.com/cabbagekobe/tunetag/aiff"
-	"github.com/cabbagekobe/tunetag/ape"
-	"github.com/cabbagekobe/tunetag/asf"
-	"github.com/cabbagekobe/tunetag/flac"
-	"github.com/cabbagekobe/tunetag/id3v1"
-	"github.com/cabbagekobe/tunetag/id3v2"
-	"github.com/cabbagekobe/tunetag/mp4"
-	"github.com/cabbagekobe/tunetag/ogg"
-	"github.com/cabbagekobe/tunetag/wav"
+	"github.com/alexballas/tunetag"
+	"github.com/alexballas/tunetag/aac"
+	"github.com/alexballas/tunetag/aiff"
+	"github.com/alexballas/tunetag/ape"
+	"github.com/alexballas/tunetag/asf"
+	"github.com/alexballas/tunetag/flac"
+	"github.com/alexballas/tunetag/id3v1"
+	"github.com/alexballas/tunetag/id3v2"
+	"github.com/alexballas/tunetag/mp4"
+	"github.com/alexballas/tunetag/ogg"
+	"github.com/alexballas/tunetag/wav"
 )
 
 // cmdDump prints every parsed field, unlike `print` which shows only

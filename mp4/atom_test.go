@@ -5,7 +5,7 @@ import (
 	"encoding/binary"
 	"testing"
 
-	"github.com/cabbagekobe/tunetag/internal/mp4test"
+	"github.com/alexballas/tunetag/internal/mp4test"
 )
 
 func TestFourCC_StringAndEqual(t *testing.T) {

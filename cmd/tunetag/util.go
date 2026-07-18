@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/cabbagekobe/tunetag"
+	"github.com/alexballas/tunetag"
 )
 
 // detect opens path and returns the auto-detected container format.

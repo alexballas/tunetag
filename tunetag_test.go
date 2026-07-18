@@ -9,13 +9,13 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/cabbagekobe/tunetag/ape"
-	"github.com/cabbagekobe/tunetag/asf"
-	"github.com/cabbagekobe/tunetag/flac"
-	"github.com/cabbagekobe/tunetag/id3v1"
-	"github.com/cabbagekobe/tunetag/id3v2"
-	"github.com/cabbagekobe/tunetag/internal/mp4test"
-	"github.com/cabbagekobe/tunetag/wav"
+	"github.com/alexballas/tunetag/ape"
+	"github.com/alexballas/tunetag/asf"
+	"github.com/alexballas/tunetag/flac"
+	"github.com/alexballas/tunetag/id3v1"
+	"github.com/alexballas/tunetag/id3v2"
+	"github.com/alexballas/tunetag/internal/mp4test"
+	"github.com/alexballas/tunetag/wav"
 )
 
 // --- helpers ---------------------------------------------------

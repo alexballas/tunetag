@@ -38,28 +38,28 @@
 //
 // # Format-specific subpackages
 //
-//   - [github.com/cabbagekobe/tunetag/id3v1]: ID3v1 / v1.1 trailer.
-//   - [github.com/cabbagekobe/tunetag/id3v2]: ID3v2.2 / 2.3 / 2.4.
-//   - [github.com/cabbagekobe/tunetag/flac]: Vorbis Comment +
+//   - [github.com/alexballas/tunetag/id3v1]: ID3v1 / v1.1 trailer.
+//   - [github.com/alexballas/tunetag/id3v2]: ID3v2.2 / 2.3 / 2.4.
+//   - [github.com/alexballas/tunetag/flac]: Vorbis Comment +
 //     Picture blocks; unknown blocks round-trip verbatim.
-//   - [github.com/cabbagekobe/tunetag/mp4]: iTunes-style ilst,
+//   - [github.com/alexballas/tunetag/mp4]: iTunes-style ilst,
 //     including freeform "----" atoms.
-//   - [github.com/cabbagekobe/tunetag/wav]: RIFF LIST/INFO entries
+//   - [github.com/alexballas/tunetag/wav]: RIFF LIST/INFO entries
 //     and embedded "id3 " chunks (ID3v2 inside WAV).
-//   - [github.com/cabbagekobe/tunetag/aiff]: NAME / AUTH / "(c) "
+//   - [github.com/alexballas/tunetag/aiff]: NAME / AUTH / "(c) "
 //     / ANNO text chunks and embedded "ID3 " chunks.
-//   - [github.com/cabbagekobe/tunetag/ogg]: Vorbis Comment metadata
+//   - [github.com/alexballas/tunetag/ogg]: Vorbis Comment metadata
 //     from Ogg Vorbis and Ogg Opus streams (read+write; the
 //     writer re-pages the comment packet and renumbers / re-CRCs
 //     subsequent pages as needed). Cover art via Xiph's
 //     METADATA_BLOCK_PICTURE convention.
-//   - [github.com/cabbagekobe/tunetag/ape]: APEv2 tags at the end
+//   - [github.com/alexballas/tunetag/ape]: APEv2 tags at the end
 //     of any file, including Monkey's Audio (.ape) and WavPack
 //     (.wv). Cover art via "Cover Art (Front)" / "(Back)" /
 //     "(Other)" binary items.
-//   - [github.com/cabbagekobe/tunetag/aac]: raw ADTS AAC, with
+//   - [github.com/alexballas/tunetag/aac]: raw ADTS AAC, with
 //     optional leading ID3v2 and trailing ID3v1.
-//   - [github.com/cabbagekobe/tunetag/asf]: ASF / WMA Content
+//   - [github.com/alexballas/tunetag/asf]: ASF / WMA Content
 //     Description Object + Extended Content Description Object,
 //     with WM/Picture decode and encode helpers.
 //

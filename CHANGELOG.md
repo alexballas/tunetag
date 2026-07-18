@@ -238,7 +238,7 @@ Initial public release.
 - **Tests**: extensive unit coverage including round-trip,
   defensive parsing, fuzz seeds, and per-package benchmarks.
 
-[Unreleased]: https://github.com/cabbagekobe/tunetag/compare/v0.1.2...HEAD
-[0.1.2]: https://github.com/cabbagekobe/tunetag/releases/tag/v0.1.2
-[0.1.1]: https://github.com/cabbagekobe/tunetag/releases/tag/v0.1.1
-[0.1.0]: https://github.com/cabbagekobe/tunetag/releases/tag/v0.1.0
+[Unreleased]: https://github.com/alexballas/tunetag/compare/v0.1.2...HEAD
+[0.1.2]: https://github.com/alexballas/tunetag/releases/tag/v0.1.2
+[0.1.1]: https://github.com/alexballas/tunetag/releases/tag/v0.1.1
+[0.1.0]: https://github.com/alexballas/tunetag/releases/tag/v0.1.0

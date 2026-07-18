@@ -8,7 +8,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/cabbagekobe/tunetag/internal/mp4test"
+	"github.com/alexballas/tunetag/internal/mp4test"
 )
 
 // --- Shared test helpers ---------------------------------------

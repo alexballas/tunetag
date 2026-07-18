@@ -4,10 +4,10 @@ import (
 	"fmt"
 	"log"
 
-	"github.com/cabbagekobe/tunetag"
-	"github.com/cabbagekobe/tunetag/flac"
-	"github.com/cabbagekobe/tunetag/id3v2"
-	"github.com/cabbagekobe/tunetag/mp4"
+	"github.com/alexballas/tunetag"
+	"github.com/alexballas/tunetag/flac"
+	"github.com/alexballas/tunetag/id3v2"
+	"github.com/alexballas/tunetag/mp4"
 )
 
 // ExampleOpen shows the simplest read path: auto-detect the

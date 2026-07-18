@@ -3,7 +3,7 @@ package main
 import (
 	"fmt"
 
-	"github.com/cabbagekobe/tunetag"
+	"github.com/alexballas/tunetag"
 )
 
 func cmdPrint(args []string) error {

@@ -7,7 +7,7 @@ import (
 	"os"
 	"testing"
 
-	"github.com/cabbagekobe/tunetag/flac"
+	"github.com/alexballas/tunetag/flac"
 )
 
 // buildPage assembles a single Ogg page with the given packets.

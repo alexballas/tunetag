@@ -7,7 +7,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/cabbagekobe/tunetag/internal/mp4test"
+	"github.com/alexballas/tunetag/internal/mp4test"
 )
 
 // readSTCOOffsets walks the file at p and returns the chunk offsets

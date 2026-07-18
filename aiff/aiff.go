@@ -32,7 +32,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/cabbagekobe/tunetag/id3v2"
+	"github.com/alexballas/tunetag/id3v2"
 )
 
 // Errors returned by this package.

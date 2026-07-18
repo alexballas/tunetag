@@ -4,7 +4,7 @@ import (
 	"encoding/base64"
 	"fmt"
 
-	"github.com/cabbagekobe/tunetag/flac"
+	"github.com/alexballas/tunetag/flac"
 )
 
 // FieldMetadataBlockPicture is the Vorbis Comment field name

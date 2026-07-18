@@ -23,8 +23,8 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/cabbagekobe/tunetag/id3v1"
-	"github.com/cabbagekobe/tunetag/id3v2"
+	"github.com/alexballas/tunetag/id3v1"
+	"github.com/alexballas/tunetag/id3v2"
 )
 
 // Errors returned by this package.

@@ -6,7 +6,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/cabbagekobe/tunetag/internal/mp4test"
+	"github.com/alexballas/tunetag/internal/mp4test"
 )
 
 // FuzzReadMP4 feeds arbitrary bytes through the MP4 reader. The

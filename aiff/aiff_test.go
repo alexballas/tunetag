@@ -8,7 +8,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/cabbagekobe/tunetag/id3v2"
+	"github.com/alexballas/tunetag/id3v2"
 )
 
 func putChunk(buf *bytes.Buffer, id string, body []byte) {

@@ -24,7 +24,7 @@ const (
 // write an empty string before the NUL. APEv2 does not carry
 // MIME alongside the image data — consumers that need it should
 // sniff the leading bytes of Data (e.g. via
-// [github.com/cabbagekobe/tunetag.SniffImageMIME]).
+// [github.com/alexballas/tunetag.SniffImageMIME]).
 type Picture struct {
 	// Filename is the optional file name embedded before the
 	// NUL separator. Often empty.

@@ -29,7 +29,7 @@ import (
 	"io"
 	"os"
 
-	"github.com/cabbagekobe/tunetag/flac"
+	"github.com/alexballas/tunetag/flac"
 )
 
 // Codec identifies the audio codec inside the Ogg container.
