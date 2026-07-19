@@ -174,67 +174,76 @@ func Open(path string) (Tag, error) {
 		return nil, err
 	}
 	defer func() { _ = f.Close() }()
-	format, err := Detect(f)
+	return OpenReader(f)
+}
+
+// OpenReader auto-detects the container in rs and returns its
+// read-only metadata. Parsing starts at the beginning of rs.
+func OpenReader(rs io.ReadSeeker) (Tag, error) {
+	format, err := Detect(rs)
 	if err != nil {
+		return nil, err
+	}
+	if _, err := rs.Seek(0, io.SeekStart); err != nil {
 		return nil, err
 	}
 	switch format {
 	case FormatID3v2:
-		t, err := id3v2.ReadFile(path)
+		t, err := id3v2.Read(rs)
 		if err != nil {
 			return nil, err
 		}
 		return &mp3Tag{v2: t}, nil
 	case FormatID3v1:
-		t, err := id3v1.ReadFile(path)
+		t, err := id3v1.Read(rs)
 		if err != nil {
 			return nil, err
 		}
 		return &mp3Tag{v1: t}, nil
 	case FormatFLAC:
-		fl, err := flac.ReadFile(path)
+		fl, err := flac.Read(rs)
 		if err != nil {
 			return nil, err
 		}
 		return &flacTag{f: fl}, nil
 	case FormatMP4:
-		m, err := mp4.Read(path)
+		m, err := mp4.ReadSeeker(rs)
 		if err != nil {
 			return nil, err
 		}
 		return &mp4Tag{f: m}, nil
 	case FormatWAV:
-		w, err := wav.ReadFile(path)
+		w, err := wav.Read(rs)
 		if err != nil {
 			return nil, err
 		}
 		return &wavTag{f: w}, nil
 	case FormatAIFF:
-		a, err := aiff.ReadFile(path)
+		a, err := aiff.Read(rs)
 		if err != nil {
 			return nil, err
 		}
 		return &aiffTag{f: a}, nil
 	case FormatOgg:
-		o, err := ogg.ReadFile(path)
+		o, err := ogg.Read(rs)
 		if err != nil {
 			return nil, err
 		}
 		return &oggTag{f: o}, nil
 	case FormatAPE:
-		t, err := ape.ReadFile(path)
+		t, err := ape.Read(rs)
 		if err != nil {
 			return nil, err
 		}
 		return &apeTag{t: t}, nil
 	case FormatAAC:
-		a, err := aac.ReadFile(path)
+		a, err := aac.Read(rs)
 		if err != nil {
 			return nil, err
 		}
 		return &aacTag{f: a}, nil
 	case FormatASF:
-		a, err := asf.ReadFile(path)
+		a, err := asf.Read(rs)
 		if err != nil {
 			return nil, err
 		}

@@ -4,12 +4,17 @@ import (
 	"bytes"
 	"encoding/binary"
 	"errors"
+	"io"
 	"os"
 	"path/filepath"
 	"testing"
 
 	"github.com/alexballas/tunetag/internal/mp4test"
 )
+
+type readSeekerOnly struct {
+	io.ReadSeeker
+}
 
 // --- Shared test helpers ---------------------------------------
 
@@ -95,6 +100,17 @@ func TestRead_Minimal(t *testing.T) {
 	}
 	if got := f.Tag.Album(); got != "First" {
 		t.Errorf("Album = %q", got)
+	}
+}
+
+func TestReadSeeker_Minimal(t *testing.T) {
+	raw := mp4test.BuildMinimal(mp4test.MinimalOptions{Title: "Memory"})
+	f, err := ReadSeeker(readSeekerOnly{ReadSeeker: bytes.NewReader(raw)})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := f.Tag.Title(); got != "Memory" {
+		t.Fatalf("Title = %q, want Memory", got)
 	}
 }
 

@@ -331,6 +331,42 @@ func TestOpen_MP4(t *testing.T) {
 	}
 }
 
+func TestOpenReader(t *testing.T) {
+	id3 := &id3v2.Tag{Version: id3v2.V24, Padding: 0}
+	id3.SetTitle("Stream MP3")
+	var mp3 bytes.Buffer
+	if err := id3.Encode(&mp3); err != nil {
+		t.Fatal(err)
+	}
+	mp3.WriteString("AUDIO")
+
+	tests := []struct {
+		name  string
+		body  []byte
+		want  Format
+		title string
+	}{
+		{name: "ID3v2", body: mp3.Bytes(), want: FormatID3v2, title: "Stream MP3"},
+		{
+			name:  "MP4",
+			body:  mp4test.BuildMinimal(mp4test.MinimalOptions{Title: "Stream MP4"}),
+			want:  FormatMP4,
+			title: "Stream MP4",
+		},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			got, err := OpenReader(bytes.NewReader(tt.body))
+			if err != nil {
+				t.Fatal(err)
+			}
+			if got.Format() != tt.want || got.Title() != tt.title {
+				t.Fatalf("got format=%s title=%q, want format=%s title=%q", got.Format(), got.Title(), tt.want, tt.title)
+			}
+		})
+	}
+}
+
 func TestOpen_WAV_LISTINFO(t *testing.T) {
 	// Body of a LIST chunk: "INFO" + sub-chunks.
 	var info bytes.Buffer

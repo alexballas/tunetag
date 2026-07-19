@@ -20,8 +20,6 @@ var (
 // them back. The atom layout outside of moov/udta/meta/ilst is
 // preserved verbatim through `rawTopBoxes`.
 type File struct {
-	path string
-
 	rawFtyp []byte // body of the first ftyp (or zero-length if absent)
 	rawMoov []byte // entire moov box body (header excluded)
 
@@ -51,23 +49,43 @@ func Read(path string) (*File, error) {
 		return nil, err
 	}
 	defer func() { _ = f.Close() }()
-	info, err := f.Stat()
+	return ReadSeeker(f)
+}
+
+// ReadSeeker parses MP4 metadata from rs.
+func ReadSeeker(rs io.ReadSeeker) (*File, error) {
+	size, err := rs.Seek(0, io.SeekEnd)
 	if err != nil {
 		return nil, err
 	}
-	return readFromReaderAt(f, info.Size(), path)
+	if _, err := rs.Seek(0, io.SeekStart); err != nil {
+		return nil, err
+	}
+	r, ok := rs.(io.ReaderAt)
+	if !ok {
+		r = &readerAt{rs: rs}
+	}
+	return readFromReaderAt(r, size)
 }
 
-func readFromReaderAt(r io.ReaderAt, size int64, path string) (*File, error) {
+type readerAt struct {
+	rs io.ReadSeeker
+}
+
+func (r *readerAt) ReadAt(p []byte, off int64) (int, error) {
+	if _, err := r.rs.Seek(off, io.SeekStart); err != nil {
+		return 0, err
+	}
+	return io.ReadFull(r.rs, p)
+}
+
+func readFromReaderAt(r io.ReaderAt, size int64) (*File, error) {
 	tops, err := scanTopLevel(r, size)
 	if err != nil {
 		return nil, err
 	}
 
-	out := &File{
-		path:    path,
-		freeOff: -1, freeLen: -1,
-	}
+	out := &File{freeOff: -1, freeLen: -1}
 	var foundFtyp, foundMoov bool
 	for _, b := range tops {
 		switch {
