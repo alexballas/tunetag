@@ -9,6 +9,62 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- WAV and AIFF files returned by `ReadFile` can be written repeatedly
+  to the same path without copying audio from stale source offsets.
+
+## [0.2.1] - 2026-07-22
+
+### Fixed
+
+- **mp4: robust handling of the trailing zero padding iTunes /
+  Apple Music.app leave inside over-declared `meta`/`udta` boxes.**
+  The child walker now treats any all-zero tail as a clean
+  end-of-children, including tails shorter than an 8-byte box header
+  that previously failed the read as a truncated header. A zero size
+  field followed by non-zero bytes is now rejected as malformed
+  instead of silently ending the walk and dropping the sibling boxes
+  that follow, so a full rewrite can no longer lose data on such
+  input.
+
+## [0.2.0] - 2026-07-21
+
+### Added
+
+- Fuzz targets `FuzzReadWAV` and `FuzzReadAIFF` covering the
+  rewritten seek-based parsers (and the streaming re-encode path),
+  wired into the nightly fuzz workflow alongside the existing
+  ID3v2 / FLAC / MP4 targets.
+
+### Changed
+
+- **wav, aiff: `Read` no longer buffers audio chunks in memory.**
+  Non-metadata chunks (`data`, `SSND`, `fmt `, …) are skipped via
+  `Seek` and remembered by offset/size; `WriteFile` streams their
+  bytes from the original source. Tag-reading a 300 MB WAV
+  recording previously allocated ~300 MB of heap and took seconds;
+  it now allocates only the metadata's worth and returns in
+  milliseconds. Measured on a 317 MB WAV: 8.5 s / +317 MB heap →
+  0.4 s / +0 MB.
+- Behavioural contract: the source must remain readable and
+  unmodified until `WriteFile` is done. `ReadFile` (and the `tunetag.OpenWAV` /
+  `OpenAIFF` wrappers) remember the path and reopen it on write,
+  so nothing changes for path-based callers. Callers that pass
+  their own `io.ReadSeeker` to `wav.Read` / `aiff.Read` must keep
+  it open until after `WriteFile`; if the source disappears,
+  `WriteFile` fails cleanly without emitting a corrupt file.
+- `WriteFile` streams through a `bufio.Writer` instead of
+  assembling the whole output file in memory, so writes are also
+  O(metadata) in heap regardless of audio size.
+
+## [0.1.5] - 2026-07-19
+
+### Fixed
+
+- The AIFF and WAV encoders compare the encoded body length against
+  the 4 GiB `uint32` limit as `uint64` instead of `int(^uint32(0))`.
+  The old conversion overflowed at compile time on 32-bit targets
+  (e.g. `GOARCH=arm`, ARMv6), breaking the build; the check now
+  compiles everywhere while preserving the 4 GiB limit on 64-bit.
 - `flac.parseVorbisComment` rejects Vorbis Comment blocks whose
   declared comment count cannot fit in the remaining body, so a
   hostile input can no longer cause the parser to allocate
@@ -238,7 +294,12 @@ Initial public release.
 - **Tests**: extensive unit coverage including round-trip,
   defensive parsing, fuzz seeds, and per-package benchmarks.
 
-[Unreleased]: https://github.com/alexballas/tunetag/compare/v0.1.2...HEAD
-[0.1.2]: https://github.com/alexballas/tunetag/releases/tag/v0.1.2
-[0.1.1]: https://github.com/alexballas/tunetag/releases/tag/v0.1.1
-[0.1.0]: https://github.com/alexballas/tunetag/releases/tag/v0.1.0
+[Unreleased]: https://github.com/alexballas/tunetag/commits/main/
+[0.2.1]: https://github.com/cabbagekobe/tunetag/releases/tag/v0.2.1
+[0.2.0]: https://github.com/cabbagekobe/tunetag/releases/tag/v0.2.0
+[0.1.5]: https://github.com/cabbagekobe/tunetag/releases/tag/v0.1.5
+[0.1.4]: https://github.com/cabbagekobe/tunetag/releases/tag/v0.1.4
+[0.1.3]: https://github.com/cabbagekobe/tunetag/releases/tag/v0.1.3
+[0.1.2]: https://github.com/cabbagekobe/tunetag/releases/tag/v0.1.2
+[0.1.1]: https://github.com/cabbagekobe/tunetag/releases/tag/v0.1.1
+[0.1.0]: https://github.com/cabbagekobe/tunetag/releases/tag/v0.1.0
